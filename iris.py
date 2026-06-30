@@ -3,6 +3,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
+import matplotlib.pyplot as plt
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+
 # Load dataset
 iris = load_iris()
 
@@ -31,3 +34,12 @@ sample = [[5.1, 3.5, 1.4, 0.2]]
 prediction = model.predict(sample)
 
 print("Predicted Flower:", iris.target_names[prediction[0]])
+
+print("Accuracy:", accuracy)
+
+cm = confusion_matrix(y_test, y_pred)
+
+disp = ConfusionMatrixDisplay(confusion_matrix=cm)
+disp.plot()
+
+plt.show()
